@@ -4,6 +4,12 @@
   "countdownTarget": "2027-12-10T10:00:00+02:00",
   "contactEmail": "",
   "projects": [
+    {"id":"pal-community","title":"PAL Community","category":"Mobile apps","accent":"#9B6BFF","url":"https://pal.community/","summary":"A website introducing PAL’s white-label mobile apps for communities and broadcasters."},
+    {"id":"bentley-credit-control","title":"Bentley Credit Control","category":"Credit services","accent":"#5797CE","url":"https://creditcontrol.co.za/","summary":"A website for Bentley Credit Control’s debt collection and credit management services."},
+    {"id":"bentley-attorneys","title":"Bentley Attorneys","category":"Legal services","accent":"#84ADD5","url":"https://bentleylaw.co.za/","summary":"A law firm website focused on credit law and debt recovery."},
+    {"id":"smile-fm","title":"Smile FM","category":"Radio","accent":"#FFCB12","url":"https://smilefm.co.za/","summary":"The home of Smile 90.4 FM online, featuring live radio, shows, news, and podcasts."}
+  ],
+  "exhibits": [
     {"id":"neon-arc","title":"Neon Arc","category":"Creative development","accent":"#7A3CFF","art":"arc","summary":"The interactive exhibition you are exploring.","features":["Real-time WebGL environments","A persistent audio shell","Responsive navigation and motion preferences"]},
     {"id":"portfolio-radio","title":"Portfolio Radio","category":"Broadcasting","accent":"#B6FF4D","art":"signal","summary":"An original browser-based broadcast playback demonstration.","features":["One shared audio player","Local audio test signal","Playback continuity between pages"]},
     {"id":"commercial-gallery","title":"Commercial Gallery","category":"Advertising","accent":"#FFCB12","art":"commercial","summary":"A controlled demonstration of display advertising placements and measurement.","features":["Six standardized placements","Local rotation and scheduling controls","Session-only demo measurement"]}

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { CartridgeLab, Cover, RecordCollection, Scene, Scenes, useReducedMotion } from '../../../packages/ui/environments';
 import { AdGallery, CountdownDemo, RadioDemo } from './demos';
 import content from './content.json';
+import { projects } from './projects';
 
 const GlitchText = lazy(() => import('../../../packages/ui/react-bits/GlitchText'));
 const PixelTransition = lazy(() => import('../../../packages/ui/react-bits/PixelTransition'));
@@ -26,6 +27,11 @@ function Lab({ compact }) {
     renderLink={plugin => <Link className="text-link" to={'/plugins/' + plugin.id}>Plugin details ↗</Link>} />;
 }
 
+function ProjectSiteLink({ project, className = 'text-link' }) {
+  return <a className={className} href={project.url} target="_blank" rel="noopener noreferrer"
+    aria-label={`Visit ${project.title} website (opens in a new tab)`}>Visit site <span aria-hidden="true">↗</span></a>;
+}
+
 export function Home() {
   return <Scenes>
     <section className="hero" aria-labelledby="hero-title">
@@ -37,7 +43,7 @@ export function Home() {
         <Link className="cta" to="/#selected-work">Explore work <span aria-hidden="true">↗</span></Link>
       </div>
     </section>
-    <RecordCollection projects={content.projects} renderLink={project => <Link className="text-link" to={'/projects/' + project.id}>View project ↗</Link>} />
+    <RecordCollection projects={projects} renderLink={project => <ProjectSiteLink project={project} />} />
     <Lab compact />
     <div className="frame">
       <section className="waypoint">
@@ -58,21 +64,30 @@ export function Home() {
 
 export function Projects() {
   const [category, setCategory] = useState('all');
-  const categories = [...new Set(content.projects.map(item => item.category))];
-  return <Page title="Selected work" label="The collection" intro="Three exhibits built into this portfolio, available to explore in your browser.">
+  const categories = [...new Set(projects.map(item => item.category))];
+  return <Page title="Selected work" label="The collection" intro="A selection of websites I’ve worked on.">
     <label className="filter-control">Filter by category <select value={category} onChange={event => setCategory(event.target.value)}>
       <option value="all">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}
     </select></label>
-    <div className="project-list">{content.projects.filter(item => category === 'all' || item.category === category).map(item =>
-      <article key={item.id}><Link to={'/projects/' + item.id} className="project-link"><Cover item={item} /><span className="screen-reader">View {item.title}</span></Link>
-        <p>{item.summary}</p></article>)}</div>
+    <div className="project-list">{projects.filter(item => category === 'all' || item.category === category).map(item =>
+      <article key={item.id}>
+        <Link to={'/projects/' + item.id} className="project-link" aria-label={`${item.title} project details`}><Cover item={item} /></Link>
+        <p>{item.summary}</p>
+        <ProjectSiteLink project={item} />
+      </article>)}</div>
   </Page>;
 }
 
 export function ProjectDetail() {
   const { id } = useParams();
-  const project = content.projects.find(item => item.id === id);
+  const project = projects.find(item => item.id === id) || content.exhibits.find(item => item.id === id);
   if (!project) return <Missing />;
+  if (project.url) {
+    return <Page title={project.title} label={project.category} intro={project.summary}>
+      <div className="case-layout"><Cover item={project} /><ProjectSiteLink project={project} className="cta case-visit" /></div>
+      <p><Link className="text-link" to="/projects">← All work</Link></p>
+    </Page>;
+  }
   const demoLinks = { 'neon-arc': ['/playground', 'Visit the experimental lab'], 'portfolio-radio': ['/radio', 'Visit the broadcast studio'], 'commercial-gallery': ['/advertising', 'Open the ad gallery'] };
   const [destination, action] = demoLinks[id];
   return <Page title={project.title} label={project.category} intro={project.summary}>

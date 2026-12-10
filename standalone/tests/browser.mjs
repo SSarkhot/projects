@@ -45,7 +45,7 @@ test('persistent audio through 24 same-document navigations and back/forward', a
   for (let i = 0; i < 4; i++) {
     await page.locator('.identity').click();
     await link('Work').click();
-    await page.getByRole('main').getByRole('link', { name: /Neon Arc/ }).first().click();
+    await page.getByRole('link', { name: 'PAL Community project details', exact: true }).click();
     await link('Plugins').click();
     await link('Radio').click();
     await link('Advertising').click();
@@ -130,7 +130,7 @@ test('CardSwap keyboard and buttons, single visible WebGL scene, local visual ca
   await page.screenshot({ path: 'test-results/neon-arc-desktop.png' });
   await page.getByRole('button', { name: 'Next project' }).click();
   await page.locator('.record-position').filter({ hasText: '02' }).waitFor();
-  assert.match(await page.getByRole('link', { name: /View project/ }).getAttribute('href'), /portfolio-radio/);
+  assert.equal(await page.getByRole('link', { name: /Visit Bentley Credit Control website/ }).getAttribute('href'), 'https://creditcontrol.co.za/');
   await page.locator('.card-swap').press('ArrowLeft');
   await page.locator('.record-position').filter({ hasText: '01' }).waitFor();
   await page.locator('.plugin-lab').scrollIntoViewIfNeeded();
@@ -181,8 +181,47 @@ test('WebGL fallback and public build contents', async () => {
   if (process.env.NEON_PREVIEW) {
     const files = await readdir(new URL('../dist/', import.meta.url), { recursive: true });
     assert.ok(files.some(file => file.endsWith('THIRD-PARTY-NOTICES.txt')));
-    assert.ok(!files.some(file => /\.php$|\.zip$|\.webp$|CODEX_PROMPT|\.env|references/i.test(file)));
+    assert.ok(!files.some(file => /\.php$|\.zip$|CODEX_PROMPT|\.env|references/i.test(file)));
+    const screenshots = files.filter(file => file.endsWith('.webp'));
+    assert.equal(screenshots.length, 8);
+    assert.ok(screenshots.every(file => /(?:pal-community|bentley-credit-control|bentley-attorneys|smile-fm)-(?:720|1280)-/.test(file)));
   }
+});
+
+test('Selected Work shows four local screenshots and links to the corresponding live sites', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 1280, height: 850 } });
+  const items = [
+    ['PAL Community', 'pal-community', 'https://pal.community/'],
+    ['Bentley Credit Control', 'bentley-credit-control', 'https://creditcontrol.co.za/'],
+    ['Bentley Attorneys', 'bentley-attorneys', 'https://bentleylaw.co.za/'],
+    ['Smile FM', 'smile-fm', 'https://smilefm.co.za/'],
+  ];
+  await page.goto(address);
+  const collection = page.locator('#selected-work');
+  await collection.scrollIntoViewIfNeeded();
+  await collection.locator('.card-swap-slot').last().waitFor();
+  assert.equal(await collection.locator('.card-swap-slot').count(), items.length);
+  for (const [index, [title, slug, url]] of items.entries()) {
+    const active = collection.locator('.card-swap-slot[data-front]');
+    const link = collection.getByRole('link', { name: `Visit ${title} website (opens in a new tab)` });
+    await link.waitFor();
+    assert.equal(await link.getAttribute('href'), url);
+    assert.equal(await link.getAttribute('target'), '_blank');
+    await active.locator('img').evaluate(img => img.decode());
+    assert.ok(await active.locator('img').evaluate((img, id) => img.naturalWidth > 0 && new URL(img.currentSrc).origin === location.origin && img.currentSrc.includes(id), slug));
+    if (index < items.length - 1) await collection.getByRole('button', { name: 'Next project' }).click();
+  }
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Work' }).click();
+  await page.getByRole('link', { name: 'Smile FM project details' }).waitFor();
+  assert.equal(await page.locator('.project-list article').count(), 4);
+  await page.getByLabel('Filter by category').selectOption('Radio');
+  assert.equal(await page.locator('.project-list article').count(), 1);
+  await page.getByRole('link', { name: 'Smile FM project details' }).click();
+  await page.getByRole('heading', { name: 'Smile FM', exact: true }).waitFor();
+  assert.equal(await page.getByRole('link', { name: /Visit Smile FM website/ }).getAttribute('href'), 'https://smilefm.co.za/');
+  await page.goto(address + '#/projects/neon-arc');
+  await page.getByRole('heading', { name: 'Neon Arc', exact: true }).waitFor();
+  await page.close();
 });
 
 test('desktop ad dimensions and same-origin asset requests', async () => {

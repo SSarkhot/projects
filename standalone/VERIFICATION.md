@@ -2,6 +2,8 @@
 
 Tested with Node.js 24.22.1, Vite 8.4.2 and headless Microsoft Edge. A clean `npm ci` completed with zero vulnerabilities reported by npm. The production build and all six browser tests passed at `/` and `/neon-arc-preview/`.
 
+The four-project Selected Work update passed seven browser tests using the `/projects/` production base. Every project screenshot loaded locally; the carousel link followed the selected project and opened its supplied website in a separate tab. The project filter and previously shared exhibit URL were also verified.
+
 | Check | Result |
 | --- | --- |
 | Persistent player before and after the exhibition UI | Same audio element and source over 24 route transitions plus back and forward. Playback continued with volume and mute preserved. No navigation-triggered pause, load, or source change. |

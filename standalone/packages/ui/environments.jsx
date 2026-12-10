@@ -64,6 +64,14 @@ export function Scene({ kind }) {
 }
 
 export function Cover({ item }) {
+  if (item.image) {
+    return <div className="cover cover-site" style={{ '--cover-accent': item.accent }}>
+      <div className="cover-mast"><strong>{item.title}</strong><span>{item.category}</span></div>
+      <img src={item.image} srcSet={item.imageSmall ? `${item.imageSmall} 720w, ${item.image} 1280w` : undefined}
+        sizes="(max-width: 680px) 90vw, (max-width: 1000px) 540px, 720px"
+        alt="Homepage screenshot" loading="lazy" decoding="async" draggable={false} />
+    </div>;
+  }
   return <div className={'cover cover-' + item.art} style={{ '--cover-accent': item.accent }}>
     <div className="cover-art" aria-hidden="true"><i /><i /><i /><i /></div>
     <div className="cover-mast"><span>{item.title}</span><span aria-hidden="true">≋</span></div>
@@ -94,7 +102,7 @@ export function RecordCollection({ projects, renderLink }) {
       </div>
     </div>
     <div className="record-stage" style={{ '--record-glow': current.accent }}>
-      <CardSwap ref={deck} width={520} height={342} cardDistance={compact ? 67 : 252} verticalDistance={compact ? 30 : 15}
+      <CardSwap ref={deck} width={520} height={305} cardDistance={compact ? 60 : 195} verticalDistance={compact ? 24 : 15}
         depth={85} skewAmount={compact ? 4 : 0} fan={!compact} visibleCards={4} autoplay={false} draggable pauseOnHover
         hoverSpread={0.12} dim={0.43} cardRadius={9} intro={!reduced} onChange={setFront}>
         {projects.map(item => <Card key={item.id} className="record-sleeve" style={{ '--cover-accent': item.accent }}>

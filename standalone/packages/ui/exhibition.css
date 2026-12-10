@@ -40,6 +40,7 @@ select,input:not([type=range],[type=checkbox],[type=color]){color:var(--text);ba
 .project-link:hover{outline:1px solid var(--violet);box-shadow:0 0 1.25rem #7a3cff66}
 .case-layout{display:grid;gap:clamp(1rem,4vw,4rem);grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;margin-block:2rem}
 .case-layout .cover{border-radius:.65rem}
+.case-visit{justify-self:start}
 .feature-list{padding-left:1.1rem;color:var(--muted);line-height:1.65;margin-bottom:1.5rem}
 .demo-panel,.plugin-grid article,.experiment{border:1px solid #514162;border-radius:.5rem;padding:clamp(.95rem,3vw,2rem);background:#14101f}
 .demo-panel{max-width:47rem}

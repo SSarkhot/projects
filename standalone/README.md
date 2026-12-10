@@ -30,7 +30,7 @@ The playwright tests use local Microsoft Edge by default. Set `NEON_CHROMIUM` to
 
 ## Content and playback
 
-- Edit `apps/static/src/content.json` for the portfolio’s public copy and configuration. The three case studies describe the included exhibits. Add client work only once imagery, contributions, and case-study text are approved.
+- Edit `apps/static/src/content.json` for the portfolio’s public copy and configuration. The four Selected Work projects use the supplied site screenshots in `apps/static/src/work/` and link to their public sites. The exhibit detail URLs remain available.
 - Radio uses one persistent audio element above the hash routes. Playback starts on a click or tap, and volume/mute are local preferences. The included original 24-second test signal loops and is labelled as a demo. Set `radio.streamUrl` to an approved HTTPS stream to use native browser playback. HLS availability depends on browser support. Stream formats and CORS need testing with the approved stream. A full refresh or leaving the site can interrupt playback.
 - The countdown uses an illustrative fixed target in SAST, editable in the local browser. The circular demo credits Immedia. The supplied WordPress plugin packages stay private.
 - The gallery uses fictional creatives and in-memory counts. Its schedule selector previews campaign eligibility and auto-rotation runs locally. Contact is a placeholder until an approved address is provided. The static edition has no admin, server-form handler, metadata proxy, real ad service, or payment flow.
