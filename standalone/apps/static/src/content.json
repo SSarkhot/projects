@@ -1,0 +1,15 @@
+{
+  "name": "Shane Sarkhot",
+  "radio": { "name": "Portfolio Radio", "streamUrl": "" },
+  "countdownTarget": "2027-12-10T10:00:00+02:00",
+  "contactEmail": "",
+  "projects": [
+    {"id":"neon-arc","title":"Neon Arc","category":"Creative development","accent":"#7A3CFF","art":"arc","summary":"The interactive exhibition you are exploring.","features":["Real-time WebGL environments","A persistent audio shell","Responsive navigation and motion preferences"]},
+    {"id":"portfolio-radio","title":"Portfolio Radio","category":"Broadcasting","accent":"#B6FF4D","art":"signal","summary":"An original browser-based broadcast playback demonstration.","features":["One shared audio player","Local audio test signal","Playback continuity between pages"]},
+    {"id":"commercial-gallery","title":"Commercial Gallery","category":"Advertising","accent":"#FFCB12","art":"commercial","summary":"A controlled demonstration of display advertising placements and measurement.","features":["Six standardized placements","Local rotation and scheduling controls","Session-only demo measurement"]}
+  ],
+  "plugins": [
+    {"id":"radio-station","title":"Shane Radio Station","author":"Shane Sarkhot","version":"1.0.0","accent":"#9B6BFF","summary":"WordPress radio player with show scheduling and configurable stream metadata.","demo":"radio"},
+    {"id":"countdown","title":"Countdown Timer","author":"Immedia","version":"1.0.0","accent":"#FFCB12","summary":"A configurable circular days, hours, minutes and seconds countdown.","demo":"countdown"}
+  ]
+}
