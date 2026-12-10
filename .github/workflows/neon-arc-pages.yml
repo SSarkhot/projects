@@ -10,7 +10,7 @@ on:
       base_path:
         description: Base URL path including the trailing slash
         type: string
-        default: /
+        default: /projects/
         required: true
 permissions:
   contents: read
