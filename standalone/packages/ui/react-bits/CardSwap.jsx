@@ -218,7 +218,8 @@ const CardSwap = forwardRef(
       ref,
       () => ({
         next: () => apiRef.current?.next(),
-        prev: () => apiRef.current?.prev()
+        prev: () => apiRef.current?.prev(),
+        select: index => apiRef.current?.select(index)
       }),
       []
     );
@@ -696,6 +697,28 @@ const CardSwap = forwardRef(
       apiRef.current = {
         next: () => shift(1),
         prev: () => shift(-1),
+        select: index => {
+          const position = state.order.indexOf(index);
+          if (position < 0) return;
+          state.queue.forEach(clearTimeout);
+          state.queue = [];
+          state.peek = null;
+          if (position === 0) return;
+          const s = settingsRef.current;
+          state.order.splice(position, 1);
+          state.order.unshift(index);
+          settleOrder(performance.now(), 0);
+          deck.forEach(card => {
+            Object.assign(card, { phase: 'rest', top: 0, nudge: 0, hold: 0 });
+            if (reduce) {
+              Object.assign(card, slot(card.pos, s), { from: card.pos });
+              write(card, s);
+            }
+          });
+          s.onChange?.(index);
+          wake();
+          schedule();
+        },
         refresh: () => {
           const s = settingsRef.current;
           deck.forEach(card => {

@@ -89,7 +89,7 @@ select,input:not([type=range],[type=checkbox],[type=color]){color:var(--text);ba
 .radio-controls{display:flex;align-items:center;gap:.7rem}
 .radio-controls button,.menu-toggle{border:1px solid var(--line);border-radius:.35rem;background:var(--void);color:var(--text);padding:.5rem .6rem;font-size:.77rem}
 .radio-controls input{width:clamp(3.5rem,10vw,10rem);accent-color:var(--lime)}
-@media(max-width:850px){
+@media(max-width:990px){
   .menu-toggle{display:block}
   .navigation{display:none}
   .navigation.open{position:absolute;display:grid;top:100%;right:0;background:#151020;gap:0;border:1px solid var(--line);box-shadow:0 1rem 3rem #000a;min-width:12rem}
@@ -112,3 +112,6 @@ select,input:not([type=range],[type=checkbox],[type=color]){color:var(--text);ba
   .ad-controls [role=status]{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+.radio-dock:has(.vinyl-transport){display:block}
+body:has(.vinyl-transport){padding-bottom:calc(106px + env(safe-area-inset-bottom))}

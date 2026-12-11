@@ -5,7 +5,7 @@
   "engines": { "node": "24.x" },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/audit-vinyl.mjs",
     "preview": "vite preview",
     "test": "node --test tests/browser.mjs"
   },

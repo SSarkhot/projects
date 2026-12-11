@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router';
-import { RadioShell } from './radio';
+import { VinylRoom } from '../../../packages/ui/vinyl/VinylRoom';
+import CardSwap, { Card } from '../../../packages/ui/react-bits/CardSwap';
+import { RadioShell, vinylPlayer } from './radio';
 import { Home, Projects, ProjectDetail, Plugins, PluginDetail, Radio, Advertising, Playground, About, Contact, Missing } from './views';
 import '../../../packages/ui/exhibition.css';
 
 const menu = [
-  ['/projects', 'Work'], ['/plugins', 'Plugins'], ['/radio', 'Radio'],
+  ['/projects', 'Work'], ['/plugins', 'Plugins'], ['/radio', 'Radio'], ['/vinyl-room', 'Vinyl Room'],
   ['/advertising', 'Advertising'], ['/playground', 'Lab'], ['/about', 'About'], ['/contact', 'Contact'],
 ];
 const scrollPositions = new Map();
@@ -51,6 +53,7 @@ function Shell() {
         <Route path="/plugins" element={<Plugins />} />
         <Route path="/plugins/:id" element={<PluginDetail />} />
         <Route path="/radio" element={<Radio />} />
+        <Route path="/vinyl-room" element={<VinylRoom player={vinylPlayer} CardSwap={CardSwap} Card={Card} />} />
         <Route path="/advertising" element={<Advertising />} />
         <Route path="/playground" element={<Playground />} />
         <Route path="/about" element={<About />} />

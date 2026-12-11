@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1nonly-sky",
+    "title": "Sky",
+    "artist": "1nonly",
+    "album": null,
+    "durationSeconds": 29.832,
+    "accentColor": "#557BEB",
+    "publicDistributionApproved": false,
+    "artworkPublicationApproved": false
+  },
+  {
+    "id": "irving-force-violence-suppressor",
+    "title": "Violence Suppressor",
+    "artist": "Irving Force",
+    "album": null,
+    "durationSeconds": 29.832,
+    "accentColor": "#E92878",
+    "publicDistributionApproved": false,
+    "artworkPublicationApproved": false
+  },
+  {
+    "id": "night-tapes-selene",
+    "title": "Selene",
+    "artist": "Night Tapes",
+    "album": "Perfect Kindness",
+    "durationSeconds": 29.832,
+    "accentColor": "#9B6BFF",
+    "publicDistributionApproved": false,
+    "artworkPublicationApproved": false
+  }
+]
